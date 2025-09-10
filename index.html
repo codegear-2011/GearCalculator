@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Calculator</title>
+	<style>
+* {
+	padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    outline: 0;
+    transition: 0.5s ease;
+	font-family: sans-serif;
+}
+
+body {
+	background-image: linear-gradient( to bottom right, #d88c1b,#a13b84 );
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+.app {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-top: 100px;
+}
+
+.calculator {
+	width: 100%;
+	max-width: 370px;
+	display: flex;
+	flex-direction: column;
+	border-radius: 1.5rem;
+	overflow: hidden;
+ 	box-shadow: 0 0 30px #000;
+}
+
+.display {
+	min-height: 200px;
+	padding: 1.5rem;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-end;
+	text-align: right;
+	flex: 1 1 0%;
+}
+
+.display .content {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	width: 100%;
+	max-width: 100%;
+	overflow: auto;
+}
+
+.display .input {
+	width: 100%;
+	font-size: 1.25rem;
+	margin-bottom: 0.5rem;
+}
+
+.display .output {
+	font-size: 3rem;
+	font-weight: 700;
+	width: 100%;
+	white-space: nowrap;
+}
+
+.theme-toggler {
+    position: absolute;
+	margin-left: 330px;
+	margin-top: 30px;
+}
+
+.keys {
+	padding: 1.5rem;
+	border-radius: 1.5rem 1.5rem 0 0;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-template-rows: repeat(5, 1fr);
+	grid-gap: 1rem;
+}
+
+
+.keys .key {
+	position: relative;
+	cursor: pointer;
+	display: block;
+	height: 0;
+	padding-top: 100%;
+	border-radius: 300px;
+	transition: 0.2s;
+	user-select: none;
+	
+}
+
+.keys .key span {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+
+	font-size: 25px;
+	font-weight: 500;
+}
+
+.theme-toggler.active {
+    color: rgb(255, 255, 255);
+}
+
+
+
+
+/* Light theme */
+
+.dark-theme .calculator{
+	background-color: rgb(255, 255, 255);
+}
+.dark-theme .display .operator
+,.dark-theme  .keys .key.operator span 
+.dark-theme .display .brackets,
+.dark-theme .display .percent {
+	color: #f967f3;
+}
+
+.dark-theme .keys .key.operator{
+  background-color: #ffd0fb;
+}
+
+.dark-theme .display .input
+,.dark-theme  .keys .key span {
+	color: #000000;
+}
+.dark-theme .display .output{
+	color: #797575;
+}
+
+.dark-theme .keys .key.action span{
+  color: #fc4552;
+} 
+.dark-theme .keys .key.equal{
+  background-color: #adf9e7;
+}
+
+.dark-theme .keys .key.equal span{
+  color: #000;
+} 
+
+.dark-theme .keys .key.action{
+  background-color: #ffd5d8;
+}
+
+.dark-theme .keys .key:hover {
+	box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.596);
+}
+
+.dark-theme .keys .key{
+	background-color: #c3eaff;
+}
+
+
+
+/* Dark theme */
+.calculator{
+	background-color: rgb(0, 0, 0);
+}
+
+.display .operator
+, .keys .key.operator span ,
+.display .brackets,
+.display .percent {
+	color: #b337ae;
+}
+
+.keys .key.operator{
+  background-color: #2e1f39;
+}
+
+.display .input
+, .keys .key span {
+	color: #ffffff;
+}
+.display .output{
+	color: #797575;
+}
+
+
+.keys .key.action span{
+  color: #bd3740;
+} 
+.keys .key.equal{
+  background-color: #223323;
+}
+
+.keys .key.equal span{
+  color: #ffffff;
+} 
+
+.keys .key.action{
+  background-color: #2d191e;
+}
+
+.keys .key:hover {
+	box-shadow: inset 0px 0px 20px rgba(255, 255, 255, 0.596);
+}
+
+.keys .key{
+	background-color: #213e4b;
+	color: #f8fafb ;
+}
+
+p{
+	margin-bottom: 10px;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+footer{
+	display: flex;
+  	flex-direction: column;
+  	align-items: center;
+}
+
+
+.footer__social{
+	display: flex;
+	column-gap: 1rem;
+	justify-content: center;
+	align-items: center;
+}
+  
+.footer__social-link{
+	text-decoration: none;
+	display: inline-flex;
+	font-size: 1.25rem;
+	color: rgb(255, 255, 255);
+	font-size: 40px;
+}
+  
+.footer__social-link:hover{
+	transition: 0.1s ease;
+	color: #000000;
+}
+  
+/* Media queries */
+
+@media screen and (min-width: 320px) {
+
+	body{
+		zoom: 0.7;
+		margin-top: 10rem;
+	}
+
+	footer{
+		margin-top: 5rem;
+		zoom: 0.7;
+	}
+}
+
+
+@media screen and (min-width: 425px) {
+
+	.app{
+		zoom: 1.1;
+	}
+
+	footer{
+		margin-top: 5rem;
+	}
+}
+
+
+@media screen and (min-width: 768px) {
+
+	.app{
+		zoom: 1.2;
+	}
+}
+
+
+@media screen and (min-width: 1024px) {
+
+	footer{
+		zoom: 1;
+		margin-top: 5rem;
+	}
+
+}
+
+
+@media screen and (min-width: 1440px) {
+
+	footer{
+		zoom: 1.2;
+		margin-top: 8rem;
+	}
+	 
+	.app{
+		zoom: 1.3;
+	}
+
+
+
+}
+</style>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+	<link rel="icon" href="assets/calculator logo.png">
+</head>
+<body>
+	<div class="app">
+		<div class="calculator dark">
+
+            <div class="theme-toggler active">
+                <i class="ri-moon-line" id="theme-button"></i>
+            </div>
+		<div class="calculator dark">
+
+			<div class="display">
+				<div class="content">
+					<div class="input"></div>
+					<div class="output"></div>
+				</div>
+			</div>
+
+			<div class="keys">
+
+				<div data-key="clear" class="key action" >
+					<span>C</span>
+				</div>
+
+				<div data-key="brackets" class="key operator">
+					<span>(  )</span>
+				</div>
+
+				<div data-key="%" class="key operator">
+					<span>%</span>
+				</div>
+
+				<div data-key="/" class="key operator">
+					<span>÷</span>
+				</div>
+
+				<div data-key="7" class="key">
+					<span>7</span>
+				</div>
+
+				<div data-key="8" class="key">
+					<span>8</span>
+				</div>
+
+				<div data-key="9" class="key">
+					<span>9</span>
+				</div>
+
+				<div data-key="*" class="key operator">
+					<span>x</span>
+				</div>
+
+				<div data-key="4" class="key">
+					<span>4</span>
+				</div>
+
+				<div data-key="5" class="key">
+					<span>5</span>
+				</div>
+
+				<div data-key="6" class="key">
+					<span>6</span>
+				</div>
+
+				<div data-key="-" class="key operator">
+					<span>-</span>
+				</div>
+
+				<div data-key="1" class="key">
+					<span>1</span>
+				</div>
+
+				<div data-key="2" class="key">
+					<span>2</span>
+				</div>
+
+				<div data-key="3" class="key">
+					<span>3</span>
+				</div>
+
+				<div data-key="+" class="key operator">
+					<span>+</span>
+				</div>
+
+				<div data-key="backspace" class="key action">
+					<span><i class="ri-delete-back-2-line"></i></span>
+				</div>
+
+				<div data-key="0" class="key">
+					<span>0</span>
+				</div>
+
+				<div data-key="." class="key">
+					<span>.</span>
+				</div>
+				
+				<div data-key="=" class="key equal">
+					<span>=</span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<p>©2023 CODE GEAR. All rights reserved.</p>
+		<ul class="footer__social">
+			
+			<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="mohammadhassieb" data-color="" data-emoji=""  data-font="Arial" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>  
+			
+		  
+			<a href="https://www.youtube.com/@CODEGEAR_2011"target="_blank" class="footer__social-link">
+				<i class="ri-youtube-fill"></i>
+			</a>
+			
+			
+		  </ul>
+	</footer>
+	<script>
+/* ====== calculations ====== */
+const keys = document.querySelectorAll('.key');
+const display_input = document.querySelector('.display .input');
+const display_output = document.querySelector('.display .output');
+
+let input = "";
+
+for (let key of keys) {
+	const value = key.dataset.key;
+
+	key.addEventListener('click', () => {
+		if (value == "clear") {
+			input = "";
+			display_input.innerHTML = "";
+			display_output.innerHTML = "";
+		} else if (value == "backspace") {
+			input = input.slice(0, -1);
+			display_input.innerHTML = CleanInput(input);
+		} else if (value == "=") {
+			let result = eval(PerpareInput(input));
+
+			display_output.innerHTML = CleanOutput(result);
+		} else if (value == "brackets") {
+			if (
+				input.indexOf("(") == -1 || 
+				input.indexOf("(") != -1 && 
+				input.indexOf(")") != -1 && 
+				input.lastIndexOf("(") < input.lastIndexOf(")")
+			) {
+				input += "(";
+			} else if (
+				input.indexOf("(") != -1 && 
+				input.indexOf(")") == -1 || 
+				input.indexOf("(") != -1 &&
+				input.indexOf(")") != -1 &&
+				input.lastIndexOf("(") > input.lastIndexOf(")")
+			) {
+				input += ")";
+			}
+
+			display_input.innerHTML = CleanInput(input);
+		} else {
+			if (ValidateInput(value)) {
+				input += value;
+				display_input.innerHTML = CleanInput(input);
+			}
+		}
+	})
+}
+
+function CleanInput(input) {
+	let input_array = input.split("");
+	let input_array_length = input_array.length;
+
+	for (let i = 0; i < input_array_length; i++) {
+		if (input_array[i] == "*") {
+			input_array[i] = ` <span class="operator">x</span> `;
+		} else if (input_array[i] == "/") {
+			input_array[i] = ` <span class="operator">÷</span> `;
+		} else if (input_array[i] == "+") {
+			input_array[i] = ` <span class="operator">+</span> `;
+		} else if (input_array[i] == "-") {
+			input_array[i] = ` <span class="operator">-</span> `;
+		} else if (input_array[i] == "(") {
+			input_array[i] = `<span class="brackets">(</span>`;
+		} else if (input_array[i] == ")") {
+			input_array[i] = `<span class="brackets">)</span>`;
+		} else if (input_array[i] == "%") {
+			input_array[i] = `<span class="percent">%</span>`;
+		}
+	}
+
+	return input_array.join("");
+}
+
+function CleanOutput (output) {
+	let output_string = output.toString();
+	let decimal = output_string.split(".")[1];
+	output_string = output_string.split(".")[0];
+
+	let output_array = output_string.split("");
+	
+	if (output_array.length > 3) {
+		for (let i = output_array.length - 3; i > 0; i -= 3) {
+			output_array.splice(i, 0, ",");
+		}
+	}
+
+	if (decimal) {
+		output_array.push(".");
+		output_array.push(decimal);
+	}
+
+	return output_array.join("");
+}
+
+function ValidateInput (value) {
+	let last_input = input.slice(-1);
+	let operators = ["+", "-", "*", "/", "%"];
+
+	if (value == "." && last_input == ".") {
+		return false;
+	}
+
+	if (operators.includes(value)) {
+		if (operators.includes(last_input)) {
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	return true;
+}
+
+function PerpareInput (input) {
+	let input_array = input.split("");
+
+	for (let i = 0; i < input_array.length; i++) {
+		if (input_array[i] == "%") {
+			input_array[i] = "/100";
+		}
+	}
+
+	return input_array.join("");
+}
+
+/* ======= Dark Mode ======= */
+const themeToggleBtn = document.querySelector(".theme-toggler");
+const calculator = document.querySelector(".calculator");
+const toggleIcon = document.querySelector(".toggler-icon");
+const themeButton = document.getElementById('theme-button')
+const darkTheme = 'dark-theme'
+const iconTheme = 'ri-sun-line'
+let isDark = true;
+
+themeButton.addEventListener('click', () => {
+    document.body.classList.toggle(darkTheme)
+    themeButton.classList.toggle(iconTheme)
+    calculator.classList.toggle("dark");
+    themeToggleBtn.classList.toggle("active");
+})</script>
+</body>
+</html>
